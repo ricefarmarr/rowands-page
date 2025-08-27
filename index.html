@@ -2,15 +2,17 @@
 <html>
 <head>
 <title>Rowands page</title>
+<!-- Load Google Font Arimo -->
+<link href="https://fonts.googleapis.com/css2?family=Arimo&display=swap" rel="stylesheet">
 <style>
 body {
-  font-family: "Comic Sans MS", cursive;
+  font-family: 'Arimo', sans-serif;
   background: #d0d0d0;
   margin: 0;
 }
 div.r { text-align: center; }
 div.b {
-  background: #e9e9e9;
+  background: #B3BCC6;
   width: 600px;
   border: 3px solid black;
   padding: 30px;
@@ -32,30 +34,6 @@ div.b {
   color: white;
   text-decoration: underline;
 }
-.message-box {
-  margin-top: 15px;
-}
-.message-box input, .message-box textarea {
-  display: block;
-  width: 100%;
-  margin-bottom: 10px;
-  padding: 8px;
-}
-.message-box button {
-  padding: 8px 12px;
-  background: #6E99C9;
-  border: none;
-  color: white;
-  cursor: pointer;
-}
-.messages {
-  margin-top: 20px;
-  padding: 10px;
-  background: #fff;
-  border: 1px solid #ccc;
-  max-height: 200px;
-  overflow-y: auto;
-}
 </style>
 </head>
 <body>
@@ -71,7 +49,6 @@ div.b {
       <li><a href="#news">News</a></li>
       <li><a href="#games">Games</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#user">User</a></li>
     </ul>
   </div>
 
@@ -81,7 +58,10 @@ div.b {
     <p>Hey there! Welcome to my website! I am Rowand, and I made this site
     because I was bored and wanted to learn HTML for my grade.</p>
     <p>I am still learning, so this website is going to be all about my day,
-    my games, and fun facts about me!</p>
+    my games, and fun facts about me!</p> 
+       <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>
   </div>
 </div>
 
@@ -89,8 +69,6 @@ div.b {
 const title = document.getElementById("main-title");
 const subtitle = document.getElementById("sub-title");
 const text = document.getElementById("main-text");
-
-const today = new Date().toDateString(); // today's date string
 
 const pages = {
   Home: {
@@ -100,6 +78,10 @@ const pages = {
       because I was bored and wanted to learn HTML for my grade.</p>
       <p>I am still learning, so this website is going to be all about my day,
       my games, and fun facts about me!</p>
+      <ul>
+   <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>
     `
   },
   News: {
@@ -115,14 +97,22 @@ const pages = {
       </ul>
       <h4>My Day</h4>
       <ul>
-      <li>Today is a really boring day, nothing much happend so its all boring.. Thats all</li>
+      <li>Today is a really boring day, nothing much happened so it's all boring. That's all.</li>
       </ul>
       <p>Check back later for more updates!</p>
+      <ul>
+   <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>
     `
   },
   Games: {
     sub: "My Games",
-    text: `<p>This section isn’t ready yet. Check back soon!</p>`
+    text: `<p>This section isn’t ready yet. Check back soon!</p>
+    <ul>
+   <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>`
   },
   About: {
     sub: "About Me",
@@ -134,17 +124,10 @@ const pages = {
       <p>When it comes to games, I am really good at UNO and it is one of my favorites.</p>
       <p>Outside of gaming, I also enjoy knitting and crocheting,
       and I even have some electric skills that make me curious about how things work.</p>
-    `
-  },
-  User: {
-    sub: "User Messages",
-    text: `
-      <div class="message-box">
-        <input type="text" id="username" placeholder="Enter your name (or leave blank for Anonymous)">
-        <textarea id="usermsg" placeholder="Type your message here"></textarea>
-        <button onclick="saveMessage()">Send</button>
-      </div>
-      <div class="messages" id="messages"></div>
+<ul>
+   <li><a href="https://www.youtube.com/@ricefarmar" target="_blank">Youtube channel</a></li>
+   <li><a href="https://www.roblox.com/users/422279479/profile" target="_blank">Roblox Account</a></li>
+</ul>
     `
   }
 };
@@ -156,37 +139,8 @@ document.querySelectorAll(".navbar a").forEach(link => {
     title.textContent = page;
     subtitle.textContent = pages[page].sub;
     text.innerHTML = pages[page].text;
-    if (page === "User") loadMessages();
   };
 });
-
-function saveMessage() {
-  const name = document.getElementById("username").value || "Anonymous";
-  const msg = document.getElementById("usermsg").value;
-  if (!msg) return;
-
-  let messages = JSON.parse(localStorage.getItem("messages") || "[]");
-
-  messages.push({ name, msg, date: today });
-
-  localStorage.setItem("messages", JSON.stringify(messages));
-  document.getElementById("usermsg").value = "";
-  loadMessages();
-}
-
-function loadMessages() {
-  let messages = JSON.parse(localStorage.getItem("messages") || "[]");
-
-  // filter messages to only show today's
-  messages = messages.filter(m => m.date === today);
-
-  // save back only today's messages (old ones are deleted)
-  localStorage.setItem("messages", JSON.stringify(messages));
-
-  const box = document.getElementById("messages");
-  if (!box) return;
-  box.innerHTML = messages.map(m => `<p><b>${m.name}:</b> ${m.msg}</p>`).join("");
-}
 </script>
 
 </body>
